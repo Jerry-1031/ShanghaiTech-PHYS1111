@@ -58,12 +58,17 @@ ShowFitPlot[dataX_List, dataY_List] :=
 
 参数为一个列表和精度，代表要统计的数据和仪器的精度。根据输入列表的长度，使用t分布自动计算 $t$ 值 `tValue` 和 $\Delta A$。
 
+能对最小分度下一位进行估算的，取最小分度值的一半作为仪器误差；不能对最小分度下一位进行估算的仪器，取最小分度作为仪器误差。
+
 常见仪器的精度：
-- 电子天平：$0.01\text{g}$ 分度值，使用 `DataStatistic1` 即可
-- 游标卡尺：常见为 $0.02\text{mm}$ 分度值，使用 `DataStatistic[x_List, 0.02]`
-- 螺旋测微器：$0.001\text{mm}$ 分度值，使用 `DataStatistic3` 即可
+- 电子天平：分度值为 0.1g，使用 `DataStatistic1` 即可
+- 普通尺或米尺：分度值为 1mm 即 0.1cm，估读小数点后一位，使用 mm 作为单位处理时使用 `DataStatistic[x_List, 0.5]`，使用 cm 作为单位处理时使用 `DataStatistic[x_List, 0.05]`
+- 游标卡尺：常见分度值为 0.02mm 即 0.002cm，不估读，使用 mm 作为单位处理时使用 `DataStatistic[x_List, 0.02]`，使用 cm 作为单位处理时使用 `DataStatistic[x_List, 0.002]`
+- 螺旋测微器：分度值为 0.01mm 即 0.001cm，估读小数点后一位，使用 mm 作为单位处理时使用 `DataStatistic[x_List, 0.005]`，使用 cm 作为单位处理时使用 `DataStatistic[x_List, 0.0005]`
 
 输出平均值，标准差，平均标准差, $\Delta A$, $\Delta B$, 不确定度 $U$；返回作为一个 `Around` 对象的平均值与不确定度。
+
+不保证给出的各个 Notebook 中的 $\Delta B$ 正确性，但可以保证上述内容的正确性，使用时请根据测量仪器的类型自行调整。
 
 ### 使用例
 
